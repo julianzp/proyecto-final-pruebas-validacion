@@ -1,0 +1,223 @@
+{
+  "info": {
+    "_postman_id": "15d37ce6-ce25-4bcf-85bd-656bdaa11bf1",
+    "name": "QA ESEIT · API local de productos",
+    "description": "Proyecto final de Pruebas de Software. Ejecutar en orden API-01 a API-05 con la API local (node api.cjs) y el entorno 'API local 3035'.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "API-01 GET /productos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Límite de tiempo: la API corre en 127.0.0.1 y guarda los datos en memoria;",
+              "// 500 ms deja amplio margen frente a lo observado (< 20 ms) y detecta bloqueos.",
+              "const LIMITE_MS = Number(pm.environment.get('limite_ms') || 500);",
+              "pm.test('Tiempo de respuesta < ' + LIMITE_MS + ' ms', () => pm.expect(pm.response.responseTime).to.be.below(LIMITE_MS));",
+              "pm.test('Content-Type es JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "pm.test('Código 200', () => pm.response.to.have.status(200));",
+              "const lista = pm.response.json();",
+              "pm.test('La respuesta es un arreglo no vacío', () => { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+              "pm.test('Cada producto tiene id (número), nombre (texto) y precio (> 0)', () => {",
+              "  lista.forEach(p => { pm.expect(p).to.have.all.keys('id','nombre','precio'); pm.expect(p.id).to.be.a('number'); pm.expect(p.nombre).to.be.a('string').and.not.empty; pm.expect(p.precio).to.be.a('number').above(0); });",
+              "});",
+              "pm.test('Contiene el producto inicial Cuaderno', () => pm.expect(lista.map(p => p.nombre)).to.include('Cuaderno'));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/productos",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "productos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "API-02 POST /productos",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Límite de tiempo: la API corre en 127.0.0.1 y guarda los datos en memoria;",
+              "// 500 ms deja amplio margen frente a lo observado (< 20 ms) y detecta bloqueos.",
+              "const LIMITE_MS = Number(pm.environment.get('limite_ms') || 500);",
+              "pm.test('Tiempo de respuesta < ' + LIMITE_MS + ' ms', () => pm.expect(pm.response.responseTime).to.be.below(LIMITE_MS));",
+              "pm.test('Content-Type es JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "pm.test('Código 201', () => pm.response.to.have.status(201));",
+              "const p = pm.response.json();",
+              "pm.test('Estructura: id, nombre, precio', () => pm.expect(p).to.have.all.keys('id','nombre','precio'));",
+              "pm.test('Tiene ID numérico entero positivo', () => { pm.expect(p.id).to.be.a('number'); pm.expect(Number.isInteger(p.id) && p.id > 0).to.be.true; });",
+              "pm.test('Conserva los datos enviados', () => { pm.expect(p.nombre).to.eql(pm.environment.get('nombre_nuevo')); pm.expect(p.precio).to.eql(Number(pm.environment.get('precio_nuevo'))); });",
+              "pm.environment.set('producto_id', p.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/productos",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "productos"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"{{nombre_nuevo}}\",\n  \"precio\": {{precio_nuevo}}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "API-03 GET /productos/{id}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Límite de tiempo: la API corre en 127.0.0.1 y guarda los datos en memoria;",
+              "// 500 ms deja amplio margen frente a lo observado (< 20 ms) y detecta bloqueos.",
+              "const LIMITE_MS = Number(pm.environment.get('limite_ms') || 500);",
+              "pm.test('Tiempo de respuesta < ' + LIMITE_MS + ' ms', () => pm.expect(pm.response.responseTime).to.be.below(LIMITE_MS));",
+              "pm.test('Content-Type es JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "pm.test('Código 200', () => pm.response.to.have.status(200));",
+              "const p = pm.response.json();",
+              "pm.test('Estructura: id, nombre, precio', () => pm.expect(p).to.have.all.keys('id','nombre','precio'));",
+              "pm.test('El ID coincide con el creado por POST', () => pm.expect(p.id).to.eql(Number(pm.environment.get('producto_id'))));",
+              "pm.test('Los campos coinciden con el registro creado', () => { pm.expect(p.nombre).to.eql(pm.environment.get('nombre_nuevo')); pm.expect(p.precio).to.eql(Number(pm.environment.get('precio_nuevo'))); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/productos/{{producto_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "productos",
+            "{{producto_id}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "API-04 PUT /productos/{id}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Límite de tiempo: la API corre en 127.0.0.1 y guarda los datos en memoria;",
+              "// 500 ms deja amplio margen frente a lo observado (< 20 ms) y detecta bloqueos.",
+              "const LIMITE_MS = Number(pm.environment.get('limite_ms') || 500);",
+              "pm.test('Tiempo de respuesta < ' + LIMITE_MS + ' ms', () => pm.expect(pm.response.responseTime).to.be.below(LIMITE_MS));",
+              "pm.test('Content-Type es JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "pm.test('Código 200', () => pm.response.to.have.status(200));",
+              "const p = pm.response.json();",
+              "pm.test('Estructura: id, nombre, precio', () => pm.expect(p).to.have.all.keys('id','nombre','precio'));",
+              "pm.test('Se conserva el ID', () => pm.expect(p.id).to.eql(Number(pm.environment.get('producto_id'))));",
+              "pm.test('Cambian los datos', () => { pm.expect(p.nombre).to.eql(pm.environment.get('nombre_editado')); pm.expect(p.precio).to.eql(Number(pm.environment.get('precio_editado'))); pm.expect(p.nombre).to.not.eql(pm.environment.get('nombre_nuevo')); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/productos/{{producto_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "productos",
+            "{{producto_id}}"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"{{nombre_editado}}\",\n  \"precio\": {{precio_editado}}\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "API-05 DELETE /productos/{id}",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Límite de tiempo: la API corre en 127.0.0.1 y guarda los datos en memoria;",
+              "// 500 ms deja amplio margen frente a lo observado (< 20 ms) y detecta bloqueos.",
+              "const LIMITE_MS = Number(pm.environment.get('limite_ms') || 500);",
+              "pm.test('Tiempo de respuesta < ' + LIMITE_MS + ' ms', () => pm.expect(pm.response.responseTime).to.be.below(LIMITE_MS));",
+              "pm.test('Content-Type es JSON', () => pm.expect(pm.response.headers.get('Content-Type')).to.include('application/json'));",
+              "pm.test('Código 200', () => pm.response.to.have.status(200));",
+              "const r = pm.response.json();",
+              "pm.test('Estructura: solo el campo eliminado', () => pm.expect(r).to.have.all.keys('eliminado'));",
+              "pm.test('El campo eliminado contiene el ID enviado', () => pm.expect(r.eliminado).to.eql(Number(pm.environment.get('producto_id'))));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/productos/{{producto_id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "productos",
+            "{{producto_id}}"
+          ]
+        }
+      }
+    }
+  ]
+}

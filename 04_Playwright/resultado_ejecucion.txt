@@ -1,0 +1,13 @@
+
+Running 8 tests using 4 workers
+
+  ✓  3 [chromium] › tests/saucedemo.spec.ts:6:3 › SauceDemo · casos automatizados (IDs de la matriz 02_Casos) › MAN-01 Acceso válido con standard_user muestra el catálogo (1.1s)
+  ✓  1 [chromium] › tests/saucedemo.spec.ts:13:3 › SauceDemo · casos automatizados (IDs de la matriz 02_Casos) › MAN-02 Acceso rechazado: usuario bloqueado y contraseña incorrecta (1.1s)
+  ✓  4 [chromium] › tests/saucedemo.spec.ts:23:3 › SauceDemo · casos automatizados (IDs de la matriz 02_Casos) › MAN-03 Ordenar por precio de menor a mayor (1.1s)
+  ✓  2 [chromium] › tests/saucedemo.spec.ts:33:3 › SauceDemo · casos automatizados (IDs de la matriz 02_Casos) › MAN-04 El detalle del producto coincide con la tarjeta del catálogo (1.1s)
+  ✓  5 [chromium] › tests/saucedemo.spec.ts:46:3 › SauceDemo · casos automatizados (IDs de la matriz 02_Casos) › MAN-05 Agregar dos productos y eliminar uno actualiza el carrito (886ms)
+  ✓  6 [chromium] › tests/saucedemo.spec.ts:59:3 › SauceDemo · casos automatizados (IDs de la matriz 02_Casos) › MAN-06 Código postal: valor límite 0 caracteres (rechaza) y 1 carácter (acepta) (980ms)
+  ✓  7 [chromium] › tests/saucedemo.spec.ts:79:3 › SauceDemo · casos automatizados (IDs de la matriz 02_Casos) › MAN-07 Compra completa: total = subtotal + impuesto y confirmación (1.0s)
+  ✓  8 [chromium] › tests/saucedemo.spec.ts:102:3 › SauceDemo · casos automatizados (IDs de la matriz 02_Casos) › MAN-09 Cerrar sesión y bloquear el acceso directo al catálogo (1.8s)
+
+  8 passed (3.4s)

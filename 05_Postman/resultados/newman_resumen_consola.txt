@@ -1,0 +1,67 @@
+newman
+
+QA ESEIT · API local de productos
+
+→ API-01 GET /productos
+  GET http://127.0.0.1:3035/productos [200 OK, 222B, 14ms]
+  ✓  Tiempo de respuesta < 500 ms
+  ✓  Content-Type es JSON
+  ✓  Código 200
+  ✓  La respuesta es un arreglo no vacío
+  ✓  Cada producto tiene id (número), nombre (texto) y precio (> 0)
+  ✓  Contiene el producto inicial Cuaderno
+
+→ API-02 POST /productos
+  POST http://127.0.0.1:3035/productos [201 Created, 226B, 3ms]
+  ✓  Tiempo de respuesta < 500 ms
+  ✓  Content-Type es JSON
+  ✓  Código 201
+  ✓  Estructura: id, nombre, precio
+  ✓  Tiene ID numérico entero positivo
+  ✓  Conserva los datos enviados
+
+→ API-03 GET /productos/{id}
+  GET http://127.0.0.1:3035/productos/2 [200 OK, 221B, 1ms]
+  ✓  Tiempo de respuesta < 500 ms
+  ✓  Content-Type es JSON
+  ✓  Código 200
+  ✓  Estructura: id, nombre, precio
+  ✓  El ID coincide con el creado por POST
+  ✓  Los campos coinciden con el registro creado
+
+→ API-04 PUT /productos/{id}
+  PUT http://127.0.0.1:3035/productos/2 [200 OK, 229B, 1ms]
+  ✓  Tiempo de respuesta < 500 ms
+  ✓  Content-Type es JSON
+  ✓  Código 200
+  ✓  Estructura: id, nombre, precio
+  ✓  Se conserva el ID
+  ✓  Cambian los datos
+
+→ API-05 DELETE /productos/{id}
+  DELETE http://127.0.0.1:3035/productos/2 [200 OK, 193B, 1ms]
+  ✓  Tiempo de respuesta < 500 ms
+  ✓  Content-Type es JSON
+  ✓  Código 200
+  ✓  Estructura: solo el campo eliminado
+  ✓  El campo eliminado contiene el ID enviado
+
+┌─────────────────────────┬─────────────────┬─────────────────┐
+│                         │        executed │          failed │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              iterations │               1 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│                requests │               5 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│            test-scripts │               5 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│      prerequest-scripts │               0 │               0 │
+├─────────────────────────┼─────────────────┼─────────────────┤
+│              assertions │              29 │               0 │
+├─────────────────────────┴─────────────────┴─────────────────┤
+│ total run duration: 82ms                                    │
+├─────────────────────────────────────────────────────────────┤
+│ total data received: 196B (approx)                          │
+├─────────────────────────────────────────────────────────────┤
+│ average response time: 4ms [min: 1ms, max: 14ms, s.d.: 5ms] │
+└─────────────────────────────────────────────────────────────┘
