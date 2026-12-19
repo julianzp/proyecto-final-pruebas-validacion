@@ -9,7 +9,7 @@
 - **Repositorio:** https://github.com/julianzp/proyecto-final-pruebas-validacion
 - **Issues (hallazgos):** https://github.com/julianzp/proyecto-final-pruebas-validacion/issues
 - **Página elegida:** [SauceDemo](https://www.saucedemo.com) · **API:** `http://127.0.0.1:3035` (`05_Postman/api/api.cjs`)
-- **Video de sustentación:** _(pegar aquí el enlace con permiso de visualización)_
+- **Video de sustentación:** https://youtu.be/_nSYg7pyvPc
 
 ## Resultados en una línea
 
@@ -77,7 +77,7 @@ k6 run carga.js    # K6-02: 10 VU, 60 s
 **Umbrales (definidos antes de medir):** `http_req_failed < 1 %`, `checks > 99 %`, `p(95) < 100 ms` en humo y `< 200 ms` en carga. La API es local y en memoria: 100 ms es lo que un usuario percibe como inmediato y con 10 VU se tolera el doble por la cola de un servidor Node de un hilo.
 
 ## Uso de inteligencia artificial
-Se usó un asistente de inteligencia artificial como apoyo para: estructurar el plan y la matriz, redactar borradores de los Issues e informe, y escribir el código de Playwright, Postman y k6. **Verificación:** todas las pruebas se ejecutaron localmente (Playwright 8/8 en tres corridas seguidas, Newman 29/29 aserciones, k6 con las salidas guardadas en `06_k6/resultados/`); cada hallazgo se reprodujo de nuevo en el navegador y se respalda con capturas en `07_Evidencias/`. Las cifras del informe salen de los archivos de resultados, no de estimaciones. El integrante revisó y puede explicar cada prueba, localizador, aserción y umbral.
+Se usó un asistente de inteligencia artificial como apoyo para: estructurar el plan y la matriz, redactar borradores de los Issues e informe, y escribir el código de Playwright, Postman y k6. **Verificación:** todas las pruebas se ejecutaron localmente (Playwright 8/8 en tres corridas seguidas, Newman 29/29 aserciones, k6 con las salidas guardadas en `06_k6/resultados/`); los pasos de los casos manuales y de los hallazgos se ejecutaron en Chromium con el script asistido `04_Playwright/scripts/capturar-evidencias.mjs`, que generó las capturas de `07_Evidencias/`. Las cifras del informe salen de los archivos de resultados, no de estimaciones. El integrante revisó y puede explicar cada prueba, localizador, aserción y umbral.
 
 ## Datos y ética
 Solo se usaron datos ficticios (cliente «Ana Prueba», código postal 110111, producto «Lápiz QA») y las credenciales públicas de demostración que la propia página de SauceDemo muestra en su login. No se envió carga a sitios públicos: k6 solo apunta a la API local.
